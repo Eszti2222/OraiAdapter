@@ -7,6 +7,8 @@ import java.awt.event.ActionListener;
 public class Ablak  extends JFrame implements ActionListener{
     public Ablak(){
 
+        pirvate JButton b1, b2;
+
         this.setTitle("Ablak");
         f.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         f.setBounds(0,0,320,240);
@@ -14,13 +16,16 @@ public class Ablak  extends JFrame implements ActionListener{
 
         f.setLayout(new FlowLayout());
 
-        JButton b = new JButton("bezár");
+        b1 = new JButton("bezár");
+        b2 = new JButton("megnyit");
 
-        add(b);
+        add(b1);
+        add(b2);
 
         //f.revalidate();
 
-        b.addActionListener(this);
+        b1.addActionListener(this);
+        b2.addActionListener(this);
 
 //        b.addActionListener(new ActionListener(e) {
 //            @Override
@@ -33,6 +38,14 @@ public class Ablak  extends JFrame implements ActionListener{
 
     @Override
     public void actionPerformed(ActionEvent e) {
+        Object src= e.getSource();
+        if (src == b1){
+
+            dispose(); //ha nincs EXIT_ON_CLOSE
+            System.exit(0);
+        }else{
+            System.out.println("megnyitás folyamatban...");
+        }
 
     }
 }
