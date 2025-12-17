@@ -17,9 +17,13 @@ public class Ablak  extends JFrame implements ActionListener{
         f.setLayout(new FlowLayout());
 
         b1 = new JButton("bezár");
-        b1.setActionCommand("bez");
+        //b1.setActionCommand("bez");
+        b1.putClientProperty("b1", "kilepes");
+
+
         b2 = new JButton("megnyit");
-        b2.setActionCommand("nyit");
+       // b2.setActionCommand("nyit");
+        b1.putClientProperty("b2", "megnyitas");
 
         add(b1);
         add(b2);
@@ -49,6 +53,10 @@ public class Ablak  extends JFrame implements ActionListener{
 
     @Override
     public void actionPerformed(ActionEvent e) {
+        Object obj = e. getSource();
+        String fv = "";
+        if (obj instanceof JButton)
+
         switch (e.getActionCommand()){
             case "bez":
                 kilepes();break;
