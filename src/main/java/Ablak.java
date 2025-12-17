@@ -17,7 +17,9 @@ public class Ablak  extends JFrame implements ActionListener{
         f.setLayout(new FlowLayout());
 
         b1 = new JButton("bezár");
+        b1.setActionCommand("bez");
         b2 = new JButton("megnyit");
+        b2.setActionCommand("nyit");
 
         add(b1);
         add(b2);
@@ -36,15 +38,22 @@ public class Ablak  extends JFrame implements ActionListener{
 //        });
     }
 
+    public void kilepes(){
+        dispose(); //ha nincs EXIT_ON_CLOSE
+        System.exit(0);
+    }
+
+    public void megnyitas(){
+        System.out.println("megnyitás folyamatban...");
+    }
+
     @Override
     public void actionPerformed(ActionEvent e) {
-        Object src= e.getSource();
-        if (src == b1){
-
-            dispose(); //ha nincs EXIT_ON_CLOSE
-            System.exit(0);
-        }else{
-            System.out.println("megnyitás folyamatban...");
+        switch (e.getActionCommand()){
+            case "bez":
+                kilepes();break;
+            case "nyit":
+                megnyitas();break;
         }
 
     }
